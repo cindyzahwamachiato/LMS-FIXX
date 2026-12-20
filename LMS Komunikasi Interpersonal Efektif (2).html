@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Komunikasi Interpersonal Efektif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js untuk Learning Analytics Guru -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- H5P Resizer untuk Video Interaktif Lumi -->
+    <script src="https://app.Lumi.education/api/v1/h5p/core/js/h5p-resizer.js?v=2" charset="UTF-8"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F4F7F4',
+                            100: '#E5EDE5',
+                            200: '#CBDACA',
+                            300: '#A5C0A3',
+                            400: '#81A37F',
+                            500: '#638661',
+                            600: '#4D6A4B',
+                            700: '#3E553D',
+                            800: '#344533',
+                        },
+                        blush: {
+                            50: '#FFF5F7',
+                            100: '#FFE4EA',
+                            200: '#FBC9D5',
+                            300: '#F7A3B8',
+                            400: '#F07595',
+                            500: '#E05278',
+                        },
+                        butter: {
+                            50: '#FFFDF0',
+                            100: '#FEF9D9',
+                            200: '#FDF0AC',
+                            300: '#FBE474',
+                            400: '#F5D242',
+                            500: '#D9B31C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F7F4;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(254, 249, 217, 0.7) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(255, 228, 234, 0.7) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(229, 237, 229, 0.8) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: floatSlow 6s ease-in-out 1.5s infinite;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F7F4; }
+        ::-webkit-scrollbar-thumb { background: #A5C0A3; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #638661; }
+    </style>
+</head>
+<body class="text-slate-700 min-h-screen flex flex-col antialiased">
+
+    <!-- ==================== MODAL NOTIFIKASI KUSTOM (NO ALERT) ==================== -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border-2 border-sage-200 transform transition-all">
+            <div class="flex items-start gap-4">
+                <div id="modalIcon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 bg-sage-100 text-sage-600">
+                    ✨
+                </div>
+                <div class="flex-1">
+                    <h3 id="modalTitle" class="font-display font-bold text-lg text-slate-800">Informasi</h3>
+                    <p id="modalMessage" class="text-sm text-slate-600 mt-1 leading-relaxed">Pesan notifikasi.</p>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-semibold text-sm transition shadow-sm">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HALAMAN LOGIN ==================== -->
+    <section id="loginView" class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+        <!-- Ornamen Bunga Kamboja Kuning & Pink -->
+        <svg class="w-24 h-24 absolute top-6 left-6 opacity-80 animate-float pointer-events-none" viewBox="0 0 100 100">
+            <!-- Kamboja Kuning -->
+            <g transform="translate(50,50)">
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFFDF0" stroke="#FBE474" stroke-width="1.5" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFFDF0" stroke="#FBE474" stroke-width="1.5" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFFDF0" stroke="#FBE474" stroke-width="1.5" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFFDF0" stroke="#FBE474" stroke-width="1.5" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFFDF0" stroke="#FBE474" stroke-width="1.5" transform="rotate(288)"/>
+                <circle cx="0" cy="0" r="14" fill="#FBE474"/>
+                <circle cx="0" cy="0" r="6" fill="#F5D242"/>
+            </g>
+        </svg>
+        <svg class="w-28 h-28 absolute bottom-8 right-8 opacity-80 animate-float-delay pointer-events-none" viewBox="0 0 100 100">
+            <!-- Kamboja Pink -->
+            <g transform="translate(50,50)">
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFF5F7" stroke="#F7A3B8" stroke-width="1.5" transform="rotate(18)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFF5F7" stroke="#F7A3B8" stroke-width="1.5" transform="rotate(90)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFF5F7" stroke="#F7A3B8" stroke-width="1.5" transform="rotate(162)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFF5F7" stroke="#F7A3B8" stroke-width="1.5" transform="rotate(234)"/>
+                <ellipse cx="0" cy="-24" rx="14" ry="24" fill="#FFF5F7" stroke="#F7A3B8" stroke-width="1.5" transform="rotate(306)"/>
+                <circle cx="0" cy="0" r="14" fill="#FBC9D5"/>
+                <circle cx="0" cy="0" r="6" fill="#FBE474"/>
+            </g>
+        </svg>
+
+        <div class="glass-card rounded-3xl shadow-xl max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden border-2 border-white">
+            <!-- Sisi Kiri: Maskot & Identitas LMS -->
+            <div class="bg-gradient-to-br from-sage-100 via-butter-50 to-blush-100 p-8 flex flex-col justify-between items-center text-center relative">
+                <div class="w-full flex items-center justify-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-white/80 text-sage-700 text-xs font-bold tracking-wide shadow-sm">
+                        🌸 LMS INTERAKTIF
+                    </span>
+                </div>
+
+                <!-- Maskot Illustration -->
+                <div class="my-6 relative">
+                    <div class="w-56 h-56 mx-auto rounded-3xl bg-white/80 p-3 shadow-lg border-2 border-butter-200 flex items-center justify-center overflow-hidden">
+                        <!-- Maskot Berdiri Kustom (Terinspirasi Karakter Siswa & Palet LMS) -->
+                        <svg viewBox="0 0 180 220" class="w-full h-full drop-shadow-sm" role="img" aria-label="Maskot Siswa Berdiri">
+                            <!-- Bayangan lantai -->
+                            <ellipse cx="90" cy="204" rx="44" ry="8" fill="#CBDACA" opacity="0.7"/>
+                            <!-- Kaki & Sepatu (Pose Berdiri Tegap) -->
+                            <rect x="67" y="152" width="16" height="40" rx="7" fill="#F6E5D8" stroke="#638661" stroke-width="2"/>
+                            <rect x="97" y="152" width="16" height="40" rx="7" fill="#F6E5D8" stroke="#638661" stroke-width="2"/>
+                            <path d="M62 188 Q75 184 86 192 Q86 202 63 202 Z" fill="#344533"/>
+                            <path d="M94 192 Q105 184 118 188 Q117 202 94 202 Z" fill="#344533"/>
+                            <!-- Celana Panjang -->
+                            <path d="M62 118 L118 118 L114 162 L95 162 L90 136 L85 162 L66 162 Z" fill="#638661"/>
+                            <!-- Kemeja Seragam + Aksen Sage & Butter -->
+                            <path d="M52 78 Q90 66 128 78 L122 124 L58 124 Z" fill="#FFFFFF" stroke="#A5C0A3" stroke-width="2"/>
+                            <!-- Dasi -->
+                            <polygon points="90,82 84,96 90,118 96,96" fill="#F07595"/>
+                            <!-- Lengan Berdiri -->
+                            <path d="M52 80 L38 126 Q37 134 46 135 L58 98 Z" fill="#FFFFFF" stroke="#A5C0A3" stroke-width="2"/>
+                            <path d="M128 80 L142 126 Q143 134 134 135 L122 98 Z" fill="#FFFFFF" stroke="#A5C0A3" stroke-width="2"/>
+                            <circle cx="45" cy="136" r="7" fill="#F6E5D8"/>
+                            <circle cx="135" cy="136" r="7" fill="#F6E5D8"/>
+                            <!-- Kepala -->
+                            <rect x="56" y="24" width="68" height="56" rx="26" fill="#F6E5D8" stroke="#638661" stroke-width="2"/>
+                            <!-- Headphone Pastel -->
+                            <path d="M52 54 C52 20, 128 20, 128 54" fill="none" stroke="#81A37F" stroke-width="7" stroke-linecap="round"/>
+                            <rect x="44" y="45" width="14" height="24" rx="7" fill="#F7A3B8"/>
+                            <rect x="122" y="45" width="14" height="24" rx="7" fill="#F7A3B8"/>
+                            <!-- Rambut Bervolume -->
+                            <path d="M55 44 C58 16, 122 14, 125 44 C115 34, 106 38, 99 30 C92 40, 82 36, 74 32 C68 40, 60 39, 55 44 Z" fill="#344533"/>
+                            <!-- Mata & Senyum Ramah -->
+                            <circle cx="76" cy="56" r="4.5" fill="#344533"/>
+                            <circle cx="104" cy="56" r="4.5" fill="#344533"/>
+                            <circle cx="77.5" cy="54.5" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="105.5" cy="54.5" r="1.5" fill="#FFFFFF"/>
+                            <ellipse cx="67" cy="63" rx="6" ry="3.5" fill="#FBC9D5" opacity="0.8"/>
+                            <ellipse cx="113" cy="63" rx="6" ry="3.5" fill="#FBC9D5" opacity="0.8"/>
+                            <path d="M82 66 Q90 73 98 66" fill="none" stroke="#344533" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <!-- Floating Flower Badges -->
+                    <span class="absolute -top-3 -right-3 text-2xl bg-white rounded-full p-1.5 shadow-md">🌼</span>
+                    <span class="absolute -bottom-3 -left-3 text-2xl bg-white rounded-full p-1.5 shadow-md">🌸</span>
+                </div>
+
+                <div>
+                    <h1 class="font-display text-2xl font-extrabold text-sage-800 leading-tight">
+                        Komunikasi Interpersonal Efektif
+                    </h1>
+                    <p class="text-sm text-slate-600 mt-2">
+                        Belajar memahami diri, teman, dan membangun hubungan pertemanan yang sehat &amp; harmonis.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sisi Kanan: Form Login Siswa / Guru -->
+            <div class="p-8 flex flex-col justify-center bg-white/95">
+                <div class="flex rounded-2xl bg-sage-50 p-1.5 mb-6 border border-sage-100">
+                    <button id="tabBtnSiswa" onclick="switchLoginRole('siswa')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition bg-sage-500 text-white shadow-sm">
+                        🎓 Login Siswa
+                    </button>
+                    <button id="tabBtnGuru" onclick="switchLoginRole('guru')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition text-sage-700 hover:bg-sage-100">
+                        👩‍🏫 Login Guru
+                    </button>
+                </div>
+
+                <!-- Form Siswa -->
+                <form id="formLoginSiswa" onsubmit="handleLogin(event, 'siswa')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama Lengkap Siswa</label>
+                        <input id="siswaName" type="text" required placeholder="Contoh: Raka Pratama"
+                               class="w-full px-4 py-3 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-400 bg-sage-50/40 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kelas</label>
+                        <input id="siswaClass" type="text" required placeholder="Contoh: XI IPA 1"
+                               class="w-full px-4 py-3 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-400 bg-sage-50/40 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password Khusus Siswa</label>
+                        <input id="siswaPassword" type="password" required placeholder="Masukkan password kelas..."
+                               class="w-full px-4 py-3 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-blush-300 bg-blush-50/30 text-sm">
+                        <p class="text-[11px] text-slate-400 mt-1.5">
+                            *Gunakan password yang diberikan guru (Demo: <strong class="text-sage-700">KOMUNIKASI2026</strong>)
+                        </p>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sage-500 to-sage-600 hover:from-sage-600 hover:to-sage-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition">
+                        Masuk ke Ruang Belajar 🚀
+                    </button>
+                </form>
+
+                <!-- Form Guru -->
+                <form id="formLoginGuru" onsubmit="handleLogin(event, 'guru')" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Nama Guru / Admin</label>
+                        <input id="guruName" type="text" required placeholder="Contoh: Ibu Indri, S.Pd."
+                               class="w-full px-4 py-3 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-400 bg-sage-50/40 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password Guru</label>
+                        <input id="guruPassword" type="password" required placeholder="Masukkan password guru..."
+                               class="w-full px-4 py-3 rounded-xl border border-sage-200 focus:outline-none focus:ring-2 focus:ring-butter-400 bg-butter-50/50 text-sm">
+                        <p class="text-[11px] text-slate-400 mt-1.5">
+                            *Akses Learning Analytics &amp; Rekap Nilai (Demo: <strong class="text-sage-700">GURU2026</strong>)
+                        </p>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-500 text-white font-bold text-sm shadow-md hover:shadow-lg transition">
+                        Masuk ke Dashboard Guru 📊
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== APLIKASI UTAMA (SETELAH LOGIN) ==================== -->
+    <div id="appView" class="hidden flex-1 flex flex-col">
+        <!-- Navbar Atas -->
+        <header class="sticky top-0 z-30 glass-card border-b border-sage-200/70 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-400 to-sage-600 flex items-center justify-center text-white text-xl shadow-sm">
+                        🌸
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-base sm:text-lg text-sage-800 leading-none">LMS Komunikasi Efektif</h1>
+                        <p id="headerUserSubtitle" class="text-xs text-slate-500 mt-1">Selamat datang</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Tab -->
+                <nav id="mainNav" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button data-tab="beranda" onclick="openTab('beranda')" class="nav-btn student-nav px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-sage-500 text-white shadow-sm">
+                        🏠 Beranda
+                    </button>
+                    <button data-tab="materi" onclick="openTab('materi')" class="nav-btn student-nav px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-700 hover:bg-sage-100">
+                        📚 Materi
+                    </button>
+                    <button data-tab="aktivitas" onclick="openTab('aktivitas')" class="nav-btn student-nav px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-700 hover:bg-sage-100">
+                        🧩 Aktivitas TPACK
+                    </button>
+                    <button data-tab="cbt" onclick="openTab('cbt')" class="nav-btn student-nav px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-700 hover:bg-sage-100">
+                        💻 CBT
+                    </button>
+                    <button data-tab="evaluasi" onclick="openTab('evaluasi')" class="nav-btn student-nav px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-700 hover:bg-sage-100">
+                        📝 Evaluasi
+                    </button>
+                    <button id="navAnalyticsBtn" data-tab="analytics" onclick="openTab('analytics')" class="nav-btn hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-blush-500 bg-blush-50 border border-blush-200 hover:bg-blush-100">
+                        📊 Learning Analytics &amp; Rekap Nilai
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-2">
+                    <span id="roleBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-butter-100 text-slate-700 border border-butter-300">
+                        Siswa
+                    </span>
+                    <button onclick="handleLogout()" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white hover:bg-blush-50 hover:text-blush-500 border border-slate-200 transition">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+            <!-- ========== TAB 1: BERANDA & PENDAHULUAN ========== -->
+            <section id="tab-beranda" class="tab-content fade-in space-y-6">
+                <!-- Hero Sapaan -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-white shadow-md bg-gradient-to-br from-sage-100/90 via-butter-50/90 to-blush-100/90 relative overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
+                        <div class="md:col-span-8 space-y-3">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 text-sage-700 text-xs font-bold shadow-sm">
+                                <span>🌼</span> Pendahuluan Pembelajaran
+                            </div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-sage-800 leading-snug">
+                                Halo, <span id="greetingName" class="text-blush-500">Teman Hebat</span>! Selamat Datang di Kelas Komunikasi Interpersonal Efektif.
+                            </h2>
+                            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Pernahkah kamu merasa salah paham dengan teman padahal maksudmu baik? Di ruang belajar ini, kita akan bersama-sama menjelajahi cara berkomunikasi yang hangat, jujur, dan efektif agar hubungan pertemananmu semakin erat dan minim konflik.
+                            </p>
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="openTab('materi')" class="px-5 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-sm shadow-sm transition">
+                                    Mulai Belajar Materi →
+                                </button>
+                                <button onclick="openTab('aktivitas')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-butter-100 text-sage-700 font-bold text-sm border border-sage-200 transition">
+                                    Lihat Aktivitas TPACK
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 flex justify-center">
+                            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl bg-white/80 p-2.5 shadow-lg border-2 border-butter-200 overflow-hidden flex items-center justify-center">
+                                <!-- Maskot Berdiri Kustom (Versi Beranda) -->
+                                <svg viewBox="0 0 180 220" class="w-full h-full drop-shadow-sm" role="img" aria-label="Maskot Beranda">
+                                    <ellipse cx="90" cy="204" rx="44" ry="8" fill="#CBDACA" opacity="0.7"/>
+                                    <rect x="67" y="152" width="16" height="40" rx="7" fill="#F6E5D8" stroke="#638661" stroke-width="2"/>
+                                    <rect x="97" y="152" width="16" height="40" rx="7" fill="#F6E5D8" stroke="#638661" stroke-width="2"/>
+                                    <path d="M62 188 Q75 184 86 192 Q86 202 63 202 Z" fill="#344533"/>
+                                    <path d="M94 192 Q105 184 118 188 Q117 202 94 202 Z" fill="#344533"/>
+                                    <path d="M62 118 L118 118 L114 162 L95 162 L90 136 L85 162 L66 162 Z" fill="#638661"/>
+                                    <path d="M52 78 Q90 66 128 78 L122 124 L58 124 Z" fill="#FFFFFF" stroke="#A5C0A3" stroke-width="2"/>
+                                    <polygon points="90,82 84,96 90,118 96,96" fill="#FBE474" stroke="#D9B31C" stroke-width="1"/>
+                                    <path d="M52 80 L38 126 Q37 134 46 135 L58 98 Z" fill="#FFFFFF" stroke="#A5C0A3" stroke-width="2"/>
+                                    <path d="M128 80 L142 126 Q143 134 134 135 L122 98 Z" fill="#FFFFFF" stroke="#A5C0A3" stroke-width="2"/>
+                                    <circle cx="45" cy="136" r="7" fill="#F6E5D8"/>
+                                    <circle cx="135" cy="136" r="7" fill="#F6E5D8"/>
+                                    <rect x="56" y="24" width="68" height="56" rx="26" fill="#F6E5D8" stroke="#638661" stroke-width="2"/>
+                                    <path d="M52 54 C52 20, 128 20, 128 54" fill="none" stroke="#F07595" stroke-width="7" stroke-linecap="round"/>
+                                    <rect x="44" y="45" width="14" height="24" rx="7" fill="#FBE474"/>
+                                    <rect x="122" y="45" width="14" height="24" rx="7" fill="#FBE474"/>
+                                    <path d="M55 44 C58 16, 122 14, 125 44 C115 34, 106 38, 99 30 C92 40, 82 36, 74 32 C68 40, 60 39, 55 44 Z" fill="#344533"/>
+                                    <circle cx="76" cy="56" r="4.5" fill="#344533"/>
+                                    <circle cx="104" cy="56" r="4.5" fill="#344533"/>
+                                    <circle cx="77.5" cy="54.5" r="1.5" fill="#FFFFFF"/>
+                                    <circle cx="105.5" cy="54.5" r="1.5" fill="#FFFFFF"/>
+                                    <ellipse cx="67" cy="63" rx="6" ry="3.5" fill="#FBC9D5" opacity="0.85"/>
+                                    <ellipse cx="113" cy="63" rx="6" ry="3.5" fill="#FBC9D5" opacity="0.85"/>
+                                    <path d="M82 66 Q90 73 98 66" fill="none" stroke="#344533" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                                <span class="absolute -top-3 -left-3 text-2xl bg-white rounded-full p-1 shadow">🌼</span>
+                                <span class="absolute -bottom-3 -right-3 text-2xl bg-white rounded-full p-1 shadow">🌸</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Tujuan Pembelajaran -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-xl bg-butter-200 flex items-center justify-center text-base">🎯</span>
+                        <h3 class="font-display text-xl font-bold text-sage-800">Tujuan Pembelajaran</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-sage-500 shadow-sm hover:shadow-md transition">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sage-600">Tujuan 01</span>
+                            <h4 class="font-bold text-slate-800 mt-1">Pengertian &amp; Pentingnya Komunikasi Interpersonal</h4>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Memahami pengertian dan pentingnya komunikasi interpersonal dalam membangun serta menjaga hubungan pertemanan.
+                            </p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-blush-400 shadow-sm hover:shadow-md transition">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blush-500">Tujuan 02</span>
+                            <h4 class="font-bold text-slate-800 mt-1">Unsur &amp; Karakteristik Komunikasi Efektif</h4>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Mengetahui unsur-unsur dan karakteristik komunikasi interpersonal yang efektif (keterbukaan, empati, dukungan, dll).
+                            </p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-butter-400 shadow-sm hover:shadow-md transition">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-butter-500">Tujuan 03</span>
+                            <h4 class="font-bold text-slate-800 mt-1">Prinsip &amp; Penyebab Kesalahpahaman</h4>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Mengetahui prinsip-prinsip komunikasi interpersonal efektif serta berbagai penyebab kesalahpahaman dalam hubungan pertemanan.
+                            </p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 border-l-4 border-sage-400 shadow-sm hover:shadow-md transition">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-sage-600">Tujuan 04</span>
+                            <h4 class="font-bold text-slate-800 mt-1">Langkah Penerapan Penyelesaian Konflik</h4>
+                            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                Langkah-langkah menerapkan komunikasi interpersonal yang efektif untuk menyelesaikan kesalahpahaman dengan teman.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TAB 2: MATERI PEMBELAJARAN ========== -->
+            <section id="tab-materi" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-sage-800">📚 Materi Pembelajaran</h2>
+                        <p class="text-sm text-slate-500">Eksplorasi e-book, video interaktif, game seru, dan poster infografis.</p>
+                    </div>
+                    <!-- Indikator Waktu Belajar Video -->
+                    <div class="px-4 py-2 rounded-2xl bg-butter-100 border border-butter-300 text-xs font-bold text-slate-700 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+                        Waktu Belajar Video: <span id="videoTimeDisplay" class="font-mono text-sage-800">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Sumber Belajar -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- E-Book -->
+                    <div class="glass-card rounded-3xl p-5 border border-sage-200 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-2xl flex items-center justify-center mb-3">📖</div>
+                            <h3 class="font-bold text-lg text-slate-800">E-Book Materi</h3>
+                            <p class="text-sm text-slate-600 mt-1">Baca modul lengkap komunikasi interpersonal efektif secara mandiri.</p>
+                        </div>
+                        <button type="button"
+                                onclick="openMediaViewer('ebook', '📖 E-Book Materi Komunikasi Interpersonal', 'https://drive.google.com/file/d/1dgC5-zrDQXwnHo4_ZBR2kgy_8cKs7Ho_/preview', 'https://drive.google.com/file/d/1dgC5-zrDQXwnHo4_ZBR2kgy_8cKs7Ho_/view?usp=drive_link', 'akses_ebook')"
+                                class="mt-4 w-full text-center py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition">
+                            Baca E-Book di Sini
+                        </button>
+                    </div>
+
+                    <!-- Game Interaktif -->
+                    <div class="glass-card rounded-3xl p-5 border border-blush-200 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-blush-100 text-2xl flex items-center justify-center mb-3">🎮</div>
+                            <h3 class="font-bold text-lg text-slate-800">Game Interaktif</h3>
+                            <p class="text-sm text-slate-600 mt-1">Latih kemampuan komunikasimu lewat tantangan seru &amp; studi kasus game.</p>
+                        </div>
+                        <button type="button"
+                                onclick="openMediaViewer('game', '🎮 Game Interaktif Komunikasi', 'https://game-communication-final-boss-1.ai.studio', 'https://game-communication-final-boss-1.ai.studio', 'akses_game')"
+                                class="mt-4 w-full text-center py-2.5 rounded-xl bg-blush-400 hover:bg-blush-500 text-white text-sm font-bold transition">
+                            Mainkan Game di Sini
+                        </button>
+                    </div>
+
+                    <!-- Poster -->
+                    <div class="glass-card rounded-3xl p-5 border border-butter-300 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-butter-100 text-2xl flex items-center justify-center mb-3">🖼️</div>
+                            <h3 class="font-bold text-lg text-slate-800">Poster Infografis</h3>
+                            <p class="text-sm text-slate-600 mt-1">Rangkuman visual yang estetik untuk memudahkan mengingat poin penting.</p>
+                        </div>
+                        <button type="button"
+                                onclick="openMediaViewer('poster', '🖼️ Poster Infografis Komunikasi Efektif', 'https://cindyzahwamachiato.github.io/POSTER-FIX/', 'https://cindyzahwamachiato.github.io/POSTER-FIX/', 'akses_poster')"
+                                class="mt-4 w-full text-center py-2.5 rounded-xl bg-butter-300 hover:bg-butter-400 text-slate-800 text-sm font-bold transition">
+                            Lihat Poster di Sini
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Viewer Media Tersemat (E-Book / Game / Poster) -->
+                <div id="mediaViewerCard" class="hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-sage-200 shadow-lg space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 id="mediaViewerTitle" class="font-display font-bold text-lg text-sage-800">Viewer Media</h3>
+                            <p id="mediaViewerNote" class="text-xs text-slate-500">
+                                Media ditampilkan langsung di dalam LMS. Jika situs eksternal memblokir embed, gunakan tombol cadangan di kanan.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a id="mediaFallbackLink" href="#" target="_blank" rel="noopener noreferrer"
+                               class="px-3.5 py-2 rounded-xl bg-butter-100 hover:bg-butter-200 text-slate-800 text-xs font-bold border border-butter-300 transition">
+                                Buka Tab Baru (Cadangan) ↗
+                            </a>
+                            <button type="button" onclick="closeMediaViewer()"
+                                    class="px-3.5 py-2 rounded-xl bg-blush-100 hover:bg-blush-200 text-blush-600 text-xs font-bold transition">
+                                Tutup ✕
+                            </button>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-sage-200 bg-white w-full" style="height: 620px;">
+                        <iframe id="mediaViewerFrame" src="" class="w-full h-full" frameborder="0"
+                                allowfullscreen="allowfullscreen"
+                                allow="geolocation *; microphone *; camera *; midi *; encrypted-media *"></iframe>
+                    </div>
+                </div>
+
+                <!-- Embed Video Interaktif Lumi H5P -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 border-2 border-white shadow-md space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-sage-800">🎬 Video Interaktif (Lumi H5P)</h3>
+                            <p class="text-xs text-slate-500">Waktu tontonmu tercatat otomatis untuk laporan Learning Analytics guru.</p>
+                        </div>
+                        <button onclick="saveVideoTimeToAnalytics()" class="px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-bold transition">
+                            Simpan Progres Waktu Video
+                        </button>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-sage-200 bg-slate-100 aspect-video w-full">
+                        <iframe src="https://app.lumi.education/api/v1/run/Ct418h/embed" class="w-full h-full" frameborder="0" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== TAB 3: AKTIVITAS BERBASIS TPACK ========== -->
+            <section id="tab-aktivitas" class="tab-content hidden fade-in space-y-6">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-sage-800">🧩 Aktivitas Pembelajaran (Pedagogi TPACK)</h2>
+                    <p class="text-sm text-slate-500">Ikuti alur aktivitas sesuai tujuan pembelajaran, lalu kirim refleksi/kesimpulan di bawah.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- TP 1 -->
+                    <div class="glass-card rounded-3xl p-5 border border-sage-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Tujuan Pembelajaran 1</span>
+                            <span class="text-xl">📖</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Membaca Mandiri, Diskusi &amp; Tanya Jawab</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Pelajari bagian awal E-Book secara mandiri mengenai pengertian &amp; pentingnya komunikasi interpersonal. Setelah itu, diskusikan pengalaman pertemananmu bersama teman sebangku atau di forum kelas.
+                        </p>
+                    </div>
+                    <!-- TP 2 -->
+                    <div class="glass-card rounded-3xl p-5 border border-blush-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-blush-100 text-blush-500 text-xs font-bold">Tujuan Pembelajaran 2</span>
+                            <span class="text-xl">🗣️</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Presentasi &amp; Diskusi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Buat rangkuman singkat mengenai unsur &amp; karakteristik komunikasi efektif berdasarkan Poster Infografis, lalu presentasikan secara berkelompok dan lakukan sesi diskusi.
+                        </p>
+                    </div>
+                    <!-- TP 3 -->
+                    <div class="glass-card rounded-3xl p-5 border border-butter-300 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-butter-100 text-slate-700 text-xs font-bold">Tujuan Pembelajaran 3</span>
+                            <span class="text-xl">🎮</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Game Interaktif, Studi Kasus &amp; Diskusi Kelompok</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Kerjakan latihan individual berbasis game interaktif. Selanjutnya, analisis studi kasus kesalahpahaman antar teman dan temukan pemecahan masalahnya bersama kelompok.
+                        </p>
+                    </div>
+                    <!-- TP 4 -->
+                    <div class="glass-card rounded-3xl p-5 border border-sage-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Tujuan Pembelajaran 4</span>
+                            <span class="text-xl">🎭</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Demonstrasi, Pengamatan Video &amp; Bermain Peran</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Amati video interaktif Lumi H5P, perhatikan demonstrasi guru, lalu praktikkan bermain peran (role-play) menyelesaikan kesalahpahaman menggunakan langkah komunikasi efektif.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form Diskusi, Kuis, Project & Kesimpulan (Terkirim ke Google Script) -->
+                <div class="glass-card rounded-3xl p-6 border-2 border-white shadow-md space-y-4">
+                    <h3 class="font-display font-bold text-lg text-sage-800">💬 Forum Diskusi &amp; Kesimpulan Belajar</h3>
+                    <p class="text-sm text-slate-600">Tuliskan hasil diskusi atau kesimpulanmu. Data ini otomatis tercatat di <strong>Discussion &amp; Conclusion Data</strong> guru.</p>
+                    <form onsubmit="submitDiscussion(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">Topik / Tujuan Pembelajaran</label>
+                                <select id="discTopic" class="w-full px-4 py-2.5 rounded-xl border border-sage-200 bg-white text-sm focus:ring-2 focus:ring-sage-400 focus:outline-none">
+                                    <option value="TP 1: Pengertian & Pentingnya Komunikasi">TP 1: Pengertian &amp; Pentingnya Komunikasi</option>
+                                    <option value="TP 2: Unsur & Karakteristik Efektif">TP 2: Unsur &amp; Karakteristik Efektif</option>
+                                    <option value="TP 3: Prinsip & Penyebab Kesalahpahaman">TP 3: Prinsip &amp; Penyebab Kesalahpahaman</option>
+                                    <option value="TP 4: Langkah Penyelesaian Konflik">TP 4: Langkah Penyelesaian Konflik</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 mb-1">Tautan Project / Role-Play (Opsional)</label>
+                                <input id="projectLink" type="url" placeholder="https://drive.google.com/..." class="w-full px-4 py-2.5 rounded-xl border border-sage-200 bg-white text-sm focus:ring-2 focus:ring-sage-400 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">Isi Diskusi / Jawaban Studi Kasus</label>
+                            <textarea id="discText" required rows="3" placeholder="Tuliskan pendapat atau solusi kelompokmu di sini..." class="w-full px-4 py-2.5 rounded-xl border border-sage-200 bg-white text-sm focus:ring-2 focus:ring-sage-400 focus:outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 mb-1">Kesimpulan Pribadi</label>
+                            <textarea id="conclusionText" required rows="2" placeholder="Apa hal terpenting yang kamu pelajari hari ini?" class="w-full px-4 py-2.5 rounded-xl border border-sage-200 bg-white text-sm focus:ring-2 focus:ring-sage-400 focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-bold text-sm shadow-sm transition">
+                            Kirim Diskusi &amp; Kesimpulan 📨
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ========== TAB 4: CBT ========== -->
+            <section id="tab-cbt" class="tab-content hidden fade-in space-y-4">
+                <div class="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3 border border-white shadow-sm">
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-sage-800">💻 Computer Based Test (CBT)</h2>
+                        <p class="text-sm text-slate-500">Kerjakan ujian berbasis komputer secara langsung di bawah atau buka di tab baru.</p>
+                    </div>
+                    <a href="https://cindyzahwamachiato.github.io/CBT/" target="_blank" rel="noopener noreferrer"
+                       onclick="trackEvent('akses_cbt')"
+                       class="px-4 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition shadow-sm">
+                        Buka CBT di Tab Baru ↗
+                    </a>
+                </div>
+                <div class="glass-card rounded-3xl overflow-hidden border-2 border-white shadow-md bg-white" style="height: 620px;">
+                    <iframe src="https://cindyzahwamachiato.github.io/CBT/" class="w-full h-full" frameborder="0" title="CBT Komunikasi Interpersonal"></iframe>
+                </div>
+            </section>
+
+            <!-- ========== TAB 5: EVALUASI PILIHAN GANDA ========== -->
+            <section id="tab-evaluasi" class="tab-content hidden fade-in space-y-6">
+                <div class="glass-card rounded-3xl p-6 border-2 border-white shadow-md bg-gradient-to-r from-sage-50 via-white to-blush-50">
+                    <h2 class="font-display text-2xl font-bold text-sage-800">📝 Evaluasi Pilihan Ganda</h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Jawab 5 pertanyaan berikut untuk mengukur pemahamanmu. Skor otomatis tersimpan &amp; dikirim ke Google Sheet guru.
+                    </p>
+                </div>
+
+                <form id="quizForm" onsubmit="submitEvaluation(event)" class="space-y-4">
+                    <div id="quizContainer" class="space-y-4"></div>
+
+                    <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-sage-200">
+                        <div class="text-sm text-slate-600">
+                            Pastikan semua soal sudah dijawab sebelum mengirim.
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blush-400 to-blush-500 hover:from-blush-500 hover:to-blush-500 text-white font-bold text-sm shadow-md transition">
+                            Selesai &amp; Simpan Skor Evaluasi ✅
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Hasil Evaluasi -->
+                <div id="quizResultBox" class="hidden glass-card rounded-3xl p-6 border-2 border-sage-300 text-center space-y-2 bg-sage-50/80">
+                    <div class="text-4xl">🎉</div>
+                    <h3 class="font-display text-xl font-bold text-sage-800">Skor Evaluasi Kamu</h3>
+                    <div id="quizScoreText" class="text-4xl font-extrabold text-blush-500">0 / 100</div>
+                    <p id="quizFeedbackText" class="text-sm text-slate-600"></p>
+                </div>
+            </section>
+
+            <!-- ========== TAB 6: LEARNING ANALYTICS (KHUSUS GURU) ========== -->
+            <section id="tab-analytics" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-blush-100 text-blush-500 text-xs font-bold">Panel Khusus Guru</span>
+                        <h2 class="font-display text-2xl font-bold text-sage-800 mt-1">📊 Learning Analytics &amp; Rekap Google Sheets</h2>
+                        <p class="text-sm text-slate-500">Pantau data login, waktu akses video, nilai asesmen, diskusi, dan kesimpulan siswa.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportDataToCSV()" class="px-4 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold shadow-sm transition">
+                            📥 Export CSV / Excel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pengaturan URL Google Apps Script -->
+                <div class="glass-card rounded-2xl p-4 border border-butter-300 bg-butter-50/60 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+                    <div class="flex-1 w-full">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">🔗 Endpoint Google Apps Script (Web App URL) untuk Simpan ke Excel/Sheets</label>
+                        <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                               class="w-full px-3.5 py-2 rounded-xl border border-butter-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-sage-400">
+                    </div>
+                    <button onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-butter-300 hover:bg-butter-400 text-slate-800 text-xs font-bold shrink-0 sm:mt-5 transition">
+                        Simpan Endpoint
+                    </button>
+                </div>
+
+                <!-- Kartu Ringkasan KPI -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-2xl p-4 border border-sage-200">
+                        <span class="text-xs font-bold text-slate-500">Total Login</span>
+                        <div id="kpiLogin" class="text-2xl font-extrabold text-sage-700 mt-1">0</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 border border-butter-300">
+                        <span class="text-xs font-bold text-slate-500">Rata-rata Waktu Video</span>
+                        <div id="kpiVideoTime" class="text-2xl font-extrabold text-butter-500 mt-1">0 mnt</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 border border-blush-200">
+                        <span class="text-xs font-bold text-slate-500">Rata-rata Evaluasi</span>
+                        <div id="kpiAvgScore" class="text-2xl font-extrabold text-blush-500 mt-1">0</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 border border-sage-200">
+                        <span class="text-xs font-bold text-slate-500">Diskusi &amp; Kesimpulan</span>
+                        <div id="kpiDiscussions" class="text-2xl font-extrabold text-sage-700 mt-1">0</div>
+                    </div>
+                </div>
+
+                <!-- Grafik Analitik -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="glass-card rounded-3xl p-5 border border-white shadow-sm">
+                        <h3 class="font-bold text-sm text-slate-700 mb-3">Distribusi Skor Evaluasi Siswa</h3>
+                        <canvas id="scoreChart" height="200"></canvas>
+                    </div>
+                    <div class="glass-card rounded-3xl p-5 border border-white shadow-sm">
+                        <h3 class="font-bold text-sm text-slate-700 mb-3">Waktu Belajar Video (Detik) per Siswa</h3>
+                        <canvas id="videoChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabel Data Lengkap -->
+                <div class="glass-card rounded-3xl p-5 border border-white shadow-sm space-y-3">
+                    <h3 class="font-bold text-base text-sage-800">Rekapan Seluruh Nilai Siswa (Diskusi, Kuis, Project &amp; Evaluasi)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-butter-100 text-slate-800">
+                                    <th class="p-3 rounded-tl-xl">Nama Siswa</th>
+                                    <th class="p-3">Kelas</th>
+                                    <th class="p-3">Skor Diskusi</th>
+                                    <th class="p-3">Skor Kuis</th>
+                                    <th class="p-3">Skor Project</th>
+                                    <th class="p-3">Skor Evaluasi</th>
+                                    <th class="p-3 rounded-tr-xl">Rata-rata</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoreRecapTableBody" class="divide-y divide-sage-100">
+                                <!-- Diisi secara dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabel Data Lengkap -->
+                <div class="glass-card rounded-3xl p-5 border border-white shadow-sm space-y-3">
+                    <h3 class="font-bold text-base text-sage-800">Log Aktivitas Siswa (Login, Video, Asesmen, Diskusi &amp; Kesimpulan)</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-sage-100 text-sage-800">
+                                    <th class="p-3 rounded-tl-xl">Waktu</th>
+                                    <th class="p-3">Nama &amp; Kelas</th>
+                                    <th class="p-3">Kategori</th>
+                                    <th class="p-3">Nilai / Durasi</th>
+                                    <th class="p-3 rounded-tr-xl">Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analyticsTableBody" class="divide-y divide-sage-100">
+                                <!-- Diisi secara dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="py-4 text-center text-xs text-slate-500">
+            <div class="flex items-center justify-center gap-2">
+                <span>🌼</span>
+                <span>LMS Komunikasi Interpersonal Efektif &bull; Sage Green, Light Pink &amp; Butter Yellow Edition</span>
+                <span>🌸</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== SCRIPT UTAMA ==================== -->
+    <script>
+        // Konfigurasi Password Login
+        const PASSWORDS = {
+            siswa: 'KOMUNIKASI2026',
+            guru: 'GURU2026'
+        };
+
+        // State Aplikasi
+        let currentUser = null; // { name, class, role }
+        let videoSeconds = 0;
+        let videoTimer = null;
+        let scoreChartInstance = null;
+        let videoChartInstance = null;
+
+        // Data In-Memory untuk Learning Analytics (berisi contoh data awal agar grafik langsung terlihat)
+        let analyticsLogs = [
+            { timestamp: '2026-12-20 08:15', name: 'Alya Putri', kelas: 'XI IPA 1', type: 'Login', value: '-', detail: 'Login siswa berhasil' },
+            { timestamp: '2026-12-20 08:25', name: 'Alya Putri', kelas: 'XI IPA 1', type: 'Video Time', value: '420 detik', detail: 'Menonton video Lumi H5P' },
+            { timestamp: '2026-12-20 08:40', name: 'Alya Putri', kelas: 'XI IPA 1', type: 'Evaluasi', value: '100', detail: '5/5 jawaban benar' },
+            { timestamp: '2026-12-20 08:45', name: 'Alya Putri', kelas: 'XI IPA 1', type: 'Diskusi & Kesimpulan', value: 'Terkirim', detail: 'TP 1: Mendengarkan aktif mengurangi salah paham.' },
+            { timestamp: '2026-12-20 09:05', name: 'Bima Sakti', kelas: 'XI IPA 1', type: 'Login', value: '-', detail: 'Login siswa berhasil' },
+            { timestamp: '2026-12-20 09:18', name: 'Bima Sakti', kelas: 'XI IPA 1', type: 'Video Time', value: '310 detik', detail: 'Menonton video Lumi H5P' },
+            { timestamp: '2026-12-20 09:30', name: 'Bima Sakti', kelas: 'XI IPA 1', type: 'Evaluasi', value: '80', detail: '4/5 jawaban benar' }
+        ];
+
+        // Soal Evaluasi Pilihan Ganda (Topik: Komunikasi Interpersonal Efektif)
+        const quizQuestions = [
+            {
+                q: "1. Apa tujuan utama dari komunikasi interpersonal yang efektif dalam hubungan pertemanan?",
+                options: [
+                    "A. Memenangkan perdebatan dengan teman",
+                    "B. Membangun saling pengertian, kepercayaan, dan mengurangi kesalahpahaman",
+                    "C. Menghindari semua bentuk pembicaraan serius",
+                    "D. Memaksa teman selalu setuju dengan pendapat kita"
+                ],
+                answer: 1
+            },
+            {
+                q: "2. Salah satu karakteristik komunikasi interpersonal efektif menurut DeVito adalah sikap empati, artinya...",
+                options: [
+                    "A. Merasakan dan memahami apa yang dirasakan teman dari sudut pandangnya",
+                    "B. Memotong pembicaraan teman untuk memberi nasihat cepat",
+                    "C. Mengabaikan emosi teman saat bercerita",
+                    "D. Membahas kekurangan teman di depan orang lain"
+                ],
+                answer: 0
+            },
+            {
+                q: "3. Manakah yang paling sering menjadi penyebab kesalahpahaman dalam hubungan pertemanan?",
+                options: [
+                    "A. Mendengarkan secara aktif",
+                    "B. Mengajukan pertanyaan klarifikasi",
+                    "C. Berasumsi tanpa mengklarifikasi dan nada bicara yang defensif",
+                    "D. Menyampaikan perasaan dengan jujur dan sopan"
+                ],
+                answer: 2
+            },
+            {
+                q: "4. Saat terjadi kesalahpahaman, contoh penggunaan 'I-Message' (pesan saya) yang tepat adalah...",
+                options: [
+                    "A. 'Kamu selalu egois dan tidak pernah peduli!'",
+                    "B. 'Aku merasa sedih ketika pesanku tidak dibalas karena aku khawatir ada masalah.'",
+                    "C. 'Terserah kamu saja, aku malas bicara lagi.'",
+                    "D. 'Semua orang tahu kalau kamu yang salah.'"
+                ],
+                answer: 1
+            },
+            {
+                q: "5. Langkah terakhir yang penting dalam menerapkan komunikasi interpersonal untuk menyelesaikan konflik adalah...",
+                options: [
+                    "A. Menyepakati solusi bersama dan mengevaluasi hubungan ke depannya",
+                    "B. Menyimpan dendam tanpa memberi tahu teman",
+                    "C. Membahas kembali kesalahan masa lalu setiap saat",
+                    "D. Menjauhi teman tanpa penjelasan"
+                ],
+                answer: 0
+            }
+        ];
+
+        // ---- MODAL KUSTOM ----
+        function showModal(title, message, icon = '✨') {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            document.getElementById('modalIcon').innerText = icon;
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ---- SWITCH TAB LOGIN ----
+        function switchLoginRole(role) {
+            const btnSiswa = document.getElementById('tabBtnSiswa');
+            const btnGuru = document.getElementById('tabBtnGuru');
+            const formSiswa = document.getElementById('formLoginSiswa');
+            const formGuru = document.getElementById('formLoginGuru');
+
+            if (role === 'siswa') {
+                btnSiswa.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition bg-sage-500 text-white shadow-sm';
+                btnGuru.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition text-sage-700 hover:bg-sage-100';
+                formSiswa.classList.remove('hidden');
+                formGuru.classList.add('hidden');
+            } else {
+                btnGuru.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition bg-blush-400 text-white shadow-sm';
+                btnSiswa.className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition text-sage-700 hover:bg-sage-100';
+                formGuru.classList.remove('hidden');
+                formSiswa.classList.add('hidden');
+            }
+        }
+
+        // ---- PROSES LOGIN ----
+        function handleLogin(event, role) {
+            event.preventDefault();
+            if (role === 'siswa') {
+                const name = document.getElementById('siswaName').value.trim();
+                const kelas = document.getElementById('siswaClass').value.trim();
+                const pass = document.getElementById('siswaPassword').value.trim();
+
+                if (pass !== PASSWORDS.siswa) {
+                    showModal('Password Salah', 'Password khusus siswa tidak sesuai. Silakan hubungi guru untuk mendapatkan akses.', '🔒');
+                    return;
+                }
+                currentUser = { name, kelas, role: 'siswa' };
+            } else {
+                const name = document.getElementById('guruName').value.trim();
+                const pass = document.getElementById('guruPassword').value.trim();
+
+                if (pass !== PASSWORDS.guru) {
+                    showModal('Password Guru Salah', 'Password akses guru tidak valid.', '🔒');
+                    return;
+                }
+                currentUser = { name, kelas: 'Guru / Pengampu', role: 'guru' };
+            }
+
+            // Catat Log Login & kirim ke GAS jika tersedia
+            const now = new Date().toLocaleString('sv-SE').slice(0, 16);
+            pushLog({ timestamp: now, name: currentUser.name, kelas: currentUser.kelas, type: 'Login', value: '-', detail: `Login sebagai ${currentUser.role}` });
+
+            // Tampilkan Aplikasi
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('appView').classList.remove('hidden');
+            document.getElementById('greetingName').innerText = currentUser.name;
+            document.getElementById('headerUserSubtitle').innerText = `${currentUser.name} • ${currentUser.kelas}`;
+            document.getElementById('roleBadge').innerText = currentUser.role === 'guru' ? '👩‍🏫 Guru' : '🎓 Siswa';
+
+            const navAnalyticsBtn = document.getElementById('navAnalyticsBtn');
+            const studentNavs = document.querySelectorAll('.student-nav');
+
+            if (currentUser.role === 'guru') {
+                studentNavs.forEach(btn => {
+                    if (btn.dataset.tab === 'cbt') {
+                        btn.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('hidden');
+                    }
+                });
+                navAnalyticsBtn.classList.remove('hidden');
+                renderQuiz();
+                openTab('analytics');
+            } else {
+                studentNavs.forEach(btn => btn.classList.remove('hidden'));
+                navAnalyticsBtn.classList.add('hidden');
+                renderQuiz();
+                openTab('beranda');
+            }
+        }
+
+        function handleLogout() {
+            stopVideoTimer();
+            currentUser = null;
+            videoSeconds = 0;
+            document.getElementById('videoTimeDisplay').innerText = '00:00';
+            document.querySelectorAll('.student-nav').forEach(btn => btn.classList.remove('hidden'));
+            document.getElementById('navAnalyticsBtn').classList.add('hidden');
+            document.getElementById('appView').classList.add('hidden');
+            document.getElementById('loginView').classList.remove('hidden');
+        }
+
+        // ---- NAVIGASI TAB ----
+        function openTab(tabName) {
+            if (currentUser?.role === 'guru' && tabName !== 'analytics' && tabName !== 'cbt') {
+                tabName = 'analytics';
+            }
+
+            if (tabName === 'analytics' && currentUser?.role !== 'guru') {
+                showModal('Akses Ditolak', 'Halaman Learning Analytics hanya dapat diakses melalui akun Login Guru.', '🔒');
+                return;
+            }
+
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = btn.dataset.tab === 'analytics'
+                        ? 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-blush-400 text-white shadow-sm'
+                        : 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-sage-500 text-white shadow-sm';
+                } else {
+                    btn.className = btn.dataset.tab === 'analytics'
+                        ? 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-blush-500 bg-blush-50 border border-blush-200 hover:bg-blush-100'
+                        : 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-700 hover:bg-sage-100';
+                }
+            });
+
+            // Mulai/hentikan pencatat waktu video
+            if (tabName === 'materi') {
+                startVideoTimer();
+            } else {
+                stopVideoTimer();
+            }
+
+            if (tabName === 'analytics' && currentUser?.role === 'guru') {
+                renderAnalytics();
+            }
+        }
+
+        // ---- PENCATAT WAKTU VIDEO ----
+        function startVideoTimer() {
+            if (videoTimer) return;
+            videoTimer = setInterval(() => {
+                videoSeconds++;
+                const mins = String(Math.floor(videoSeconds / 60)).padStart(2, '0');
+                const secs = String(videoSeconds % 60).padStart(2, '0');
+                document.getElementById('videoTimeDisplay').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function stopVideoTimer() {
+            if (videoTimer) {
+                clearInterval(videoTimer);
+                videoTimer = null;
+            }
+        }
+
+        function saveVideoTimeToAnalytics() {
+            if (!currentUser) return;
+            const now = new Date().toLocaleString('sv-SE').slice(0, 16);
+            pushLog({
+                timestamp: now,
+                name: currentUser.name,
+                kelas: currentUser.kelas,
+                type: 'Video Time',
+                value: `${videoSeconds} detik`,
+                detail: 'Durasi belajar video Lumi H5P'
+            });
+            showModal('Waktu Video Tersimpan', `Durasi belajar video sebanyak ${videoSeconds} detik telah dicatat untuk laporan guru.`, '⏱️');
+        }
+
+        function trackEvent(eventName) {
+            if (!currentUser) return;
+            const now = new Date().toLocaleString('sv-SE').slice(0, 16);
+            pushLog({
+                timestamp: now,
+                name: currentUser.name,
+                kelas: currentUser.kelas,
+                type: 'Akses Materi',
+                value: eventName,
+                detail: `Membuka tautan ${eventName}`
+            });
+        }
+
+        // ---- VIEWER MEDIA TERSEMAT DI DALAM LMS ----
+        function openMediaViewer(mediaType, title, embedUrl, fallbackUrl, eventName) {
+            trackEvent(eventName);
+            const card = document.getElementById('mediaViewerCard');
+            const frame = document.getElementById('mediaViewerFrame');
+            const titleEl = document.getElementById('mediaViewerTitle');
+            const noteEl = document.getElementById('mediaViewerNote');
+            const fallbackEl = document.getElementById('mediaFallbackLink');
+
+            titleEl.innerText = title;
+            frame.src = embedUrl;
+            fallbackEl.href = fallbackUrl;
+
+            if (mediaType === 'ebook') {
+                noteEl.innerText = 'E-Book Google Drive dibuka dalam mode preview tersemat di dalam LMS.';
+            } else if (mediaType === 'game') {
+                noteEl.innerText = 'Game interaktif dimuat langsung di dalam LMS. Jika layar kosong akibat kebijakan keamanan AI Studio, klik Buka Tab Baru.';
+            } else {
+                noteEl.innerText = 'Poster dimuat di dalam LMS. Jika halaman share memblokir iframe, gunakan tombol Buka Tab Baru.';
+            }
+
+            card.classList.remove('hidden');
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeMediaViewer() {
+            const card = document.getElementById('mediaViewerCard');
+            const frame = document.getElementById('mediaViewerFrame');
+            frame.src = '';
+            card.classList.add('hidden');
+        }
+
+        // ---- DISKUSI & KESIMPULAN ----
+        function submitDiscussion(e) {
+            e.preventDefault();
+            const topic = document.getElementById('discTopic').value;
+            const project = document.getElementById('projectLink').value.trim();
+            const disc = document.getElementById('discText').value.trim();
+            const conclusion = document.getElementById('conclusionText').value.trim();
+            const now = new Date().toLocaleString('sv-SE').slice(0, 16);
+
+            pushLog({
+                timestamp: now,
+                name: currentUser.name,
+                kelas: currentUser.kelas,
+                type: 'Diskusi & Kesimpulan',
+                value: 'Terkirim',
+                detail: `[${topic}] Diskusi: ${disc} | Kesimpulan: ${conclusion}${project ? ' | Project: ' + project : ''}`
+            });
+
+            e.target.reset();
+            showModal('Berhasil Terkirim!', 'Jawaban diskusi, tautan project, dan kesimpulanmu sudah tercatat & dikirim ke rekap guru.', '💌');
+        }
+
+        // ---- EVALUASI PILIHAN GANDA ----
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = quizQuestions.map((item, idx) => `
+                <div class="glass-card rounded-2xl p-5 border border-sage-200 shadow-sm space-y-3">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, optIdx) => `
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-sage-100 hover:bg-sage-50 cursor-pointer transition text-sm">
+                                <input type="radio" name="q${idx}" value="${optIdx}" required class="accent-sage-500 w-4 h-4">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function submitEvaluation(e) {
+            e.preventDefault();
+            let correct = 0;
+            quizQuestions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                if (selected && Number(selected.value) === item.answer) {
+                    correct++;
+                }
+            });
+
+            const score = Math.round((correct / quizQuestions.length) * 100);
+            const resultBox = document.getElementById('quizResultBox');
+            document.getElementById('quizScoreText').innerText = `${score} / 100`;
+            document.getElementById('quizFeedbackText').innerText = score >= 80
+                ? 'Hebat! Pemahamanmu tentang komunikasi interpersonal efektif sudah sangat baik.'
+                : 'Bagus! Coba pelajari kembali e-book dan video interaktif untuk hasil yang lebih maksimal.';
+            resultBox.classList.remove('hidden');
+
+            const now = new Date().toLocaleString('sv-SE').slice(0, 16);
+            pushLog({
+                timestamp: now,
+                name: currentUser.name,
+                kelas: currentUser.kelas,
+                type: 'Evaluasi',
+                value: String(score),
+                detail: `${correct}/${quizQuestions.length} jawaban benar`
+            });
+
+            showModal('Evaluasi Selesai!', `Skor kamu adalah ${score}. Data nilai sudah dikirim ke sistem rekap guru.`, '🎉');
+        }
+
+        // ---- GOOGLE APPS SCRIPT INTEGRATION ----
+        function saveGasUrl() {
+            const url = document.getElementById('gasUrlInput').value.trim();
+            window.gasEndpoint = url;
+            showModal('Endpoint Tersimpan', 'URL Google Apps Script aktif untuk sesi ini. Semua data baru akan dikirim otomatis ke Google Sheets Anda.', '🔗');
+        }
+
+        function pushLog(logEntry) {
+            analyticsLogs.unshift(logEntry);
+            const endpoint = window.gasEndpoint || '';
+            if (endpoint) {
+                fetch(endpoint, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(logEntry)
+                }).catch(err => console.warn('Gagal kirim ke GAS:', err));
+            }
+        }
+
+        // ---- RENDER LEARNING ANALYTICS (GURU) ----
+        function renderAnalytics() {
+            if (currentUser?.role !== 'guru') {
+                showModal('Akses Ditolak', 'Learning Analytics hanya tersedia untuk guru.', '🔒');
+                return;
+            }
+
+            const logins = analyticsLogs.filter(l => l.type === 'Login').length;
+            const evalLogs = analyticsLogs.filter(l => l.type === 'Evaluasi');
+            const videoLogs = analyticsLogs.filter(l => l.type === 'Video Time');
+            const discLogs = analyticsLogs.filter(l => l.type === 'Diskusi & Kesimpulan').length;
+
+            const avgScore = evalLogs.length
+                ? Math.round(evalLogs.reduce((sum, l) => sum + (Number(l.value) || 0), 0) / evalLogs.length)
+                : 0;
+            const avgVideoSec = videoLogs.length
+                ? Math.round(videoLogs.reduce((sum, l) => sum + (parseInt(l.value) || 0), 0) / videoLogs.length)
+                : 0;
+
+            document.getElementById('kpiLogin').innerText = logins;
+            document.getElementById('kpiVideoTime').innerText = `${(avgVideoSec / 60).toFixed(1)} mnt`;
+            document.getElementById('kpiAvgScore').innerText = avgScore;
+            document.getElementById('kpiDiscussions').innerText = discLogs;
+
+            // Render Rekapan Seluruh Nilai Siswa
+            const recapMap = {};
+            analyticsLogs.forEach(l => {
+                if (l.kelas === 'Guru / Pengampu') return;
+                const key = `${l.name}__${l.kelas}`;
+                if (!recapMap[key]) {
+                    recapMap[key] = { name: l.name, kelas: l.kelas, diskusi: '-', kuis: '-', project: '-', evaluasi: '-' };
+                }
+                const numVal = parseFloat(l.value);
+                if (l.type === 'Evaluasi' && !isNaN(numVal)) recapMap[key].evaluasi = numVal;
+                if (l.type === 'Kuis' && !isNaN(numVal)) recapMap[key].kuis = numVal;
+                if (l.type === 'Project' && !isNaN(numVal)) recapMap[key].project = numVal;
+                if (l.type === 'Diskusi & Kesimpulan') {
+                    recapMap[key].diskusi = !isNaN(numVal) ? numVal : 90;
+                    if (l.detail && l.detail.includes('Project:')) recapMap[key].project = recapMap[key].project === '-' ? 85 : recapMap[key].project;
+                }
+            });
+
+            const recapRows = Object.values(recapMap);
+            const recapBody = document.getElementById('scoreRecapTableBody');
+            recapBody.innerHTML = recapRows.length ? recapRows.map(r => {
+                const nums = [r.diskusi, r.kuis, r.project, r.evaluasi].filter(v => typeof v === 'number');
+                const avg = nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1) : '-';
+                return `
+                    <tr class="hover:bg-butter-50/60">
+                        <td class="p-3 font-semibold text-slate-800">${r.name}</td>
+                        <td class="p-3 text-slate-500">${r.kelas}</td>
+                        <td class="p-3 font-bold text-sage-700">${r.diskusi}</td>
+                        <td class="p-3 font-bold text-slate-700">${r.kuis}</td>
+                        <td class="p-3 font-bold text-slate-700">${r.project}</td>
+                        <td class="p-3 font-bold text-blush-500">${r.evaluasi}</td>
+                        <td class="p-3 font-extrabold text-sage-800">${avg}</td>
+                    </tr>
+                `;
+            }).join('') : `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada data nilai siswa.</td></tr>`;
+
+            // Render Tabel Log
+            const tbody = document.getElementById('analyticsTableBody');
+            tbody.innerHTML = analyticsLogs.map(l => `
+                <tr class="hover:bg-sage-50/60">
+                    <td class="p-3 whitespace-nowrap text-slate-500">${l.timestamp}</td>
+                    <td class="p-3 font-semibold text-slate-800">${l.name} <span class="text-slate-400 font-normal">(${l.kelas})</span></td>
+                    <td class="p-3">
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                            l.type === 'Evaluasi' ? 'bg-blush-100 text-blush-500' :
+                            l.type === 'Video Time' ? 'bg-butter-100 text-slate-700' :
+                            'bg-sage-100 text-sage-700'
+                        }">${l.type}</span>
+                    </td>
+                    <td class="p-3 font-bold text-slate-700">${l.value}</td>
+                    <td class="p-3 text-slate-600 max-w-xs">${l.detail}</td>
+                </tr>
+            `).join('');
+
+            // Chart Skor Evaluasi
+            const ctxScore = document.getElementById('scoreChart').getContext('2d');
+            if (scoreChartInstance) scoreChartInstance.destroy();
+            scoreChartInstance = new Chart(ctxScore, {
+                type: 'bar',
+                data: {
+                    labels: evalLogs.map(l => l.name),
+                    datasets: [{
+                        label: 'Skor Evaluasi',
+                        data: evalLogs.map(l => Number(l.value) || 0),
+                        backgroundColor: '#F7A3B8',
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+
+            // Chart Waktu Video
+            const ctxVideo = document.getElementById('videoChart').getContext('2d');
+            if (videoChartInstance) videoChartInstance.destroy();
+            videoChartInstance = new Chart(ctxVideo, {
+                type: 'bar',
+                data: {
+                    labels: videoLogs.map(l => l.name),
+                    datasets: [{
+                        label: 'Durasi (Detik)',
+                        data: videoLogs.map(l => parseInt(l.value) || 0),
+                        backgroundColor: '#81A37F',
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        // ---- EXPORT CSV / EXCEL ----
+        function exportDataToCSV() {
+            const headers = ['Waktu', 'Nama', 'Kelas', 'Kategori', 'Nilai/Durasi', 'Detail'];
+            const rows = analyticsLogs.map(l => [
+                `"${l.timestamp}"`,
+                `"${l.name}"`,
+                `"${l.kelas}"`,
+                `"${l.type}"`,
+                `"${l.value}"`,
+                `"${String(l.detail).replace(/"/g, '""')}"`
+            ].join(','));
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'learning_analytics_komunikasi.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
